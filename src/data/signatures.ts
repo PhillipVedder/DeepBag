@@ -1,0 +1,396 @@
+import { Signature, ShotRange } from '../types';
+
+/**
+ * Read-only Signature Library. Ids are stable so a move added to the bag can be
+ * de-duplicated by id (see store ADD_MOVES).
+ */
+const RAW: Omit<Signature, 'range'>[] = [
+  {
+    id: 'sig-iverson-crossover',
+    name: 'Crossover',
+    player: 'Allen Iverson',
+    position: 'G',
+    desc: 'Lightning-quick crossover that freezes the defender and creates space.',
+  },
+  {
+    id: 'sig-jordan-fadeaway',
+    name: 'Fadeaway',
+    player: 'Michael Jordan',
+    position: 'G',
+    desc: 'Turnaround jumper, fading away from the contest at the apex.',
+  },
+  {
+    id: 'sig-kobe-postfade',
+    name: 'Post Fade',
+    player: 'Kobe Bryant',
+    position: 'G',
+    desc: 'Patient footwork into a high-release fadeaway out of the post.',
+  },
+  {
+    id: 'sig-hakeem-dreamshake',
+    name: 'Dream Shake',
+    player: 'Hakeem Olajuwon',
+    position: 'C',
+    desc: 'Pump-fake and pivot combo that breaks ankles on the block.',
+  },
+  {
+    id: 'sig-kareem-skyhook',
+    name: 'Sky Hook',
+    player: 'Kareem Abdul-Jabbar',
+    position: 'C',
+    desc: 'Unblockable one-handed hook released at full extension.',
+  },
+  {
+    id: 'sig-dirk-onelegfade',
+    name: 'One-Leg Fade',
+    player: 'Dirk Nowitzki',
+    position: 'F',
+    desc: 'Balanced one-legged fadeaway over an outstretched arm.',
+  },
+  {
+    id: 'sig-jokic-sombor',
+    name: 'Sombor Shuffle',
+    player: 'Nikola Jokić',
+    position: 'C',
+    desc: 'Off-balance one-foot push shot from the mid-range.',
+  },
+  {
+    id: 'sig-harden-stepback3',
+    name: 'Stepback 3',
+    player: 'James Harden',
+    position: 'G',
+    desc: 'Hard dribble into a long stepback behind the arc.',
+  },
+  {
+    id: 'sig-luka-stepback',
+    name: 'Stepback',
+    player: 'Luka Dončić',
+    position: 'G',
+    desc: 'Patient rhythm stepback to create separation.',
+  },
+  {
+    id: 'sig-kyrie-innout',
+    name: 'In-N-Out Hesi',
+    player: 'Kyrie Irving',
+    position: 'G',
+    desc: 'In-and-out dribble with a hesitation to blow by.',
+  },
+  {
+    id: 'sig-tatum-spinback',
+    name: 'Spin Back',
+    player: 'Jayson Tatum',
+    position: 'F',
+    desc: 'Spin move flowing into a step-back jumper.',
+  },
+  {
+    id: 'sig-manu-eurostep',
+    name: 'Euro Step',
+    player: 'Manu Ginóbili',
+    position: 'G',
+    desc: 'Two-step lateral move to dodge the shot blocker at the rim.',
+  },
+  {
+    id: 'sig-cp3-snake',
+    name: 'PNR Snake Pull-Up',
+    player: 'Chris Paul',
+    position: 'G',
+    desc: 'Snake the pick-and-roll into a mid-range pull-up.',
+  },
+
+  // ---- Guards ----
+  {
+    id: 'sig-curry-logothree',
+    name: 'Logo Three',
+    player: 'Stephen Curry',
+    position: 'G',
+    desc: 'Pull-up three launched from well beyond the arc near the logo.',
+  },
+  {
+    id: 'sig-lillard-deepthree',
+    name: 'Deep Pull-Up Three',
+    player: 'Damian Lillard',
+    position: 'G',
+    desc: 'Off-the-dribble bomb fired from several feet behind the line.',
+  },
+  {
+    id: 'sig-hardaway-utep',
+    name: 'UTEP Two-Step',
+    player: 'Tim Hardaway',
+    position: 'G',
+    desc: 'Killer crossover with a hesitation that springs an open drive.',
+  },
+  {
+    id: 'sig-magic-nolook',
+    name: 'No-Look Pass',
+    player: 'Magic Johnson',
+    position: 'G',
+    desc: 'Deceptive dish delivered while looking the opposite direction.',
+  },
+  {
+    id: 'sig-maravich-behindback',
+    name: 'Behind-the-Back',
+    player: 'Pete Maravich',
+    position: 'G',
+    desc: 'Flashy behind-the-back dribble to switch hands and beat pressure.',
+  },
+  {
+    id: 'sig-parker-teardrop',
+    name: 'Teardrop Floater',
+    player: 'Tony Parker',
+    position: 'G',
+    desc: 'Soft high-arcing floater lofted over a taller rim protector.',
+  },
+  {
+    id: 'sig-gervin-fingerroll',
+    name: 'Finger Roll',
+    player: 'George Gervin',
+    position: 'G',
+    desc: 'Gentle one-handed roll off the fingertips, high off the glass.',
+  },
+  {
+    id: 'sig-monroe-spin',
+    name: 'Spin Move',
+    player: 'Earl Monroe',
+    position: 'G',
+    desc: 'Smooth full spin in the post to shake the defender loose.',
+  },
+  {
+    id: 'sig-crawford-shakebake',
+    name: 'Shake & Bake',
+    player: 'Jamal Crawford',
+    position: 'G',
+    desc: 'Rapid between-the-legs combo dribbles that wobble the defender.',
+  },
+  {
+    id: 'sig-shammgod-shammgod',
+    name: 'The Shammgod',
+    player: 'God Shammgod',
+    position: 'G',
+    desc: 'One hand pushes the ball out, the other yanks it back across.',
+  },
+  {
+    id: 'sig-wade-pumpfade',
+    name: 'Pump-Fake Pull-Up',
+    player: 'Dwyane Wade',
+    position: 'G',
+    desc: 'Pump fake to bait the closeout, then rise for the jumper.',
+  },
+  {
+    id: 'sig-young-floater',
+    name: 'Floater',
+    player: 'Trae Young',
+    position: 'G',
+    desc: 'High teardrop floated over the help defense in the lane.',
+  },
+  {
+    id: 'sig-klay-catchshoot',
+    name: 'Catch-and-Shoot',
+    player: 'Klay Thompson',
+    position: 'G',
+    desc: 'Lightning catch-and-release jumper coming off screens.',
+  },
+  {
+    id: 'sig-ray-cornerthree',
+    name: 'Corner Three',
+    player: 'Ray Allen',
+    position: 'G',
+    desc: 'Quick-set corner three with a textbook high release.',
+  },
+  {
+    id: 'sig-miller-offscreen',
+    name: 'Off-Screen Three',
+    player: 'Reggie Miller',
+    position: 'G',
+    desc: 'Curl off a screen and fire a catch-and-shoot three.',
+  },
+  {
+    id: 'sig-nash-pnrfloater',
+    name: 'PNR Floater',
+    player: 'Steve Nash',
+    position: 'G',
+    desc: 'Pick-and-roll runner lofted softly before the big recovers.',
+  },
+  {
+    id: 'sig-carter-windmill',
+    name: 'Windmill Dunk',
+    player: 'Vince Carter',
+    position: 'G',
+    desc: 'Explosive windmill slam swinging the ball in a full circle.',
+  },
+  {
+    id: 'sig-mcgrady-pullup',
+    name: 'Pull-Up Jumper',
+    player: 'Tracy McGrady',
+    position: 'G',
+    desc: 'Rise-up mid-range jumper out of a smooth dribble.',
+  },
+
+  // ---- Forwards ----
+  {
+    id: 'sig-durant-pullup',
+    name: 'Pull-Up Jumper',
+    player: 'Kevin Durant',
+    position: 'F',
+    desc: 'High-release pull-up jumper that is nearly impossible to contest.',
+  },
+  {
+    id: 'sig-bird-stepback',
+    name: 'Step-Back Jumper',
+    player: 'Larry Bird',
+    position: 'F',
+    desc: 'Crafty step-back jumper creating just enough room to shoot.',
+  },
+  {
+    id: 'sig-erving-scoop',
+    name: 'Baseline Scoop',
+    player: 'Julius Erving',
+    position: 'F',
+    desc: 'Soaring baseline drive finished with an underhand scoop layup.',
+  },
+  {
+    id: 'sig-melo-jabstep',
+    name: 'Jab-Step Jumper',
+    player: 'Carmelo Anthony',
+    position: 'F',
+    desc: 'Jab step to freeze the defender, then rise into a jumper.',
+  },
+  {
+    id: 'sig-pierce-stepback',
+    name: 'Step-Back Fade',
+    player: 'Paul Pierce',
+    position: 'F',
+    desc: 'Methodical step-back into a leaning fadeaway jumper.',
+  },
+  {
+    id: 'sig-kawhi-midrange',
+    name: 'Mid-Range Pull-Up',
+    player: 'Kawhi Leonard',
+    position: 'F',
+    desc: 'Controlled mid-range pull-up out of patient isolation footwork.',
+  },
+  {
+    id: 'sig-giannis-eurostep',
+    name: 'Long Euro Step',
+    player: 'Giannis Antetokounmpo',
+    position: 'F',
+    desc: 'Long-striding euro step covering half the lane to the rim.',
+  },
+  {
+    id: 'sig-duncan-bankshot',
+    name: 'Bank Shot',
+    player: 'Tim Duncan',
+    position: 'F',
+    desc: 'Reliable mid-range jumper kissed softly off the backboard.',
+  },
+  {
+    id: 'sig-mchale-upunder',
+    name: 'Up-and-Under',
+    player: 'Kevin McHale',
+    position: 'F',
+    desc: 'Shot fake to lift the defender, then step through underneath.',
+  },
+  {
+    id: 'sig-lebron-stepback',
+    name: 'Step-Back Three',
+    player: 'LeBron James',
+    position: 'F',
+    desc: 'Powerful step-back to launch a three over the contest.',
+  },
+  {
+    id: 'sig-malone-pnrfinish',
+    name: 'Pick-and-Roll Finish',
+    player: 'Karl Malone',
+    position: 'F',
+    desc: 'Roll hard to the rim and finish strong off the screen.',
+  },
+
+  // ---- Centers ----
+  {
+    id: 'sig-shaq-dropstep',
+    name: 'Drop Step',
+    player: "Shaquille O'Neal",
+    position: 'C',
+    desc: 'Power drop step to seal the defender and dunk at the rim.',
+  },
+  {
+    id: 'sig-ewing-turnaround',
+    name: 'Turnaround Jumper',
+    player: 'Patrick Ewing',
+    position: 'C',
+    desc: 'Turnaround jumper out of the post with a high, clean release.',
+  },
+  {
+    id: 'sig-embiid-faceupfade',
+    name: 'Face-Up Fadeaway',
+    player: 'Joel Embiid',
+    position: 'C',
+    desc: 'Face up from the elbow into a fadeaway over the defender.',
+  },
+  {
+    id: 'sig-mutombo-fingerwag',
+    name: 'Finger Wag Block',
+    player: 'Dikembe Mutombo',
+    position: 'C',
+    desc: 'Emphatic shot rejection capped with the famous finger wag.',
+  },
+  {
+    id: 'sig-robinson-baselinedrive',
+    name: 'Baseline Spin Dunk',
+    player: 'David Robinson',
+    position: 'C',
+    desc: 'Quick baseline spin past the big into a two-handed jam.',
+  },
+];
+
+/**
+ * Shot range per move. Only '2' (pure inside / post / rim) and '3' (pure
+ * three-point) moves are listed; everything else is versatile ('any'), so its
+ * makes count anywhere and take the point value of wherever they're shot.
+ */
+const RANGE: Record<string, ShotRange> = {
+  // Pure three-point moves — a make only counts beyond the arc.
+  'sig-harden-stepback3': '3',
+  'sig-curry-logothree': '3',
+  'sig-lillard-deepthree': '3',
+  'sig-klay-catchshoot': '3',
+  'sig-ray-cornerthree': '3',
+  'sig-miller-offscreen': '3',
+  'sig-lebron-stepback': '3',
+  // Inside / post / rim moves — a make only counts inside the arc.
+  'sig-kobe-postfade': '2',
+  'sig-hakeem-dreamshake': '2',
+  'sig-kareem-skyhook': '2',
+  'sig-jokic-sombor': '2',
+  'sig-manu-eurostep': '2',
+  'sig-parker-teardrop': '2',
+  'sig-gervin-fingerroll': '2',
+  'sig-monroe-spin': '2',
+  'sig-young-floater': '2',
+  'sig-nash-pnrfloater': '2',
+  'sig-carter-windmill': '2',
+  'sig-erving-scoop': '2',
+  'sig-kawhi-midrange': '2',
+  'sig-giannis-eurostep': '2',
+  'sig-duncan-bankshot': '2',
+  'sig-mchale-upunder': '2',
+  'sig-malone-pnrfinish': '2',
+  'sig-shaq-dropstep': '2',
+  'sig-ewing-turnaround': '2',
+  'sig-embiid-faceupfade': '2',
+  'sig-mutombo-fingerwag': '2',
+  'sig-robinson-baselinedrive': '2',
+};
+
+export const SIGNATURES: Signature[] = RAW.map((s) => ({
+  ...s,
+  range: RANGE[s.id] ?? 'any',
+}));
+
+/** Moves seeded by the "Add Sample Moves" empty-state CTA. */
+export const SAMPLE_MOVE_IDS = [
+  'sig-iverson-crossover',
+  'sig-jordan-fadeaway',
+  'sig-hakeem-dreamshake',
+  'sig-luka-stepback',
+  'sig-harden-stepback3',
+];

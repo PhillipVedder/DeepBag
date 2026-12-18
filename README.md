@@ -1,23 +1,80 @@
-# DeepBag
+[![DeepBag | Basketball training and shot tracking](docs/cover.jpg)](https://phillipvedder.github.io/DeepBag/)
 
-A basketball training tracker and move-library concept, centred on deliberate practice and understanding your game.
+<p align="center">
+  <a href="https://phillipvedder.github.io/DeepBag/"><strong>Open the live demo</strong></a>
+  &nbsp; &middot; &nbsp;
+  <a href="#run-locally">Run locally</a>
+  &nbsp; &middot; &nbsp;
+  <a href="docs/engineering.md">Engineering notes</a>
+  &nbsp; &middot; &nbsp;
+  <a href="https://github.com/PhillipVedder/DeepBag/actions/workflows/deepbag.yml">Builds &amp; tests</a>
+</p>
 
-**Status: planned.** This repository currently contains project notes and a license, not an application implementation. The features below describe the intended direction; they are not shipped functionality.
+## Which moves hold up on game day?
 
-## Intended Direction
+A stepback can feel automatic in practice. Does it still fall against a defender?
+I built **DeepBag** to track the move behind each shot, where it came from, and
+whether it went in. Training and game attempts stay separate, so you can compare
+the two before deciding what to work on next.
 
-- A personal library of basketball moves and practice goals.
-- Training and game logs for makes, misses, and repeated drills.
-- Shot-location maps and progress over time.
-- Custom moves and pre-session routines.
+| My Bag | Shot Map | Signature Library | Warm-up |
+| :---: | :---: | :---: | :---: |
+| [![Starter moves and weekly goal](docs/my-bag.png)](docs/my-bag.png) | [![Live court showing three moves](docs/shot-map.png)](docs/shot-map.png) | [![Signature moves filtered by position](docs/library.png)](docs/library.png) | [![Timed pre-game routine](docs/warm-up.png)](docs/warm-up.png) |
 
-There are no setup instructions, screenshots, or test claims yet because no runnable application is checked in.
+**Try a possession.** In the [demo](https://phillipvedder.github.io/DeepBag/), choose
+**Add all 5**, then **Log shots**. Pick **Stepback 3** and tap inside the arc.
+DeepBag rejects the make. Tap beyond the line and the scoreboard adds three points.
+Switch to **Game** for the next shot, then save to see the two sessions filed separately.
 
-## Working Projects
+## One workout, three views
 
-For implemented applications with screenshots, documented setup, and automated checks, see:
+These are the same 28 attempts. The player went **3 for 3 from the left wing**
+but only **1 for 3 from the right**. The dots show which move they used. The
+clusters show how many tries went into that result.
 
-- **[Melt](https://github.com/PhillipVedder/melt-portfolio):** a virtual stock-portfolio sandbox with real quotes, proportional slime visualisation, and decimal accounting.
-- **[Gym Paradise](https://github.com/PhillipVedder/gym-paradise):** an interactive 3D gym builder with layout editing, first-person exploration, and private persistence.
+| Dots | Clusters | Heatmap |
+| :---: | :---: | :---: |
+| ![Move shapes and shot outcomes](docs/Dots.png) | ![Court grouped by attempt count](docs/Clusters.png) | ![Accuracy and volume by area](docs/Heatmap.png) |
+| Shape identifies the move. Green is a make, red a miss. | Size shows volume. The number is the attempt count. | Larger glows mean more shots. Green starts at 50% accuracy. |
 
-[Phillip Vedder's portfolio](https://github.com/PhillipVedder) · [License](LICENSE)
+[View the full desktop shot chart and scoring breakdown](docs/court-wide.png)
+
+### Between sessions
+
+- **Build a repertoire.** Search 47 illustrated signatures by move or player, add several at once, or create a move with a personal practice cue.
+- **Measure progress.** Set a weekly shot goal, review six weeks of training volume and compare 2PT and 3PT accuracy by session or move.
+- **Keep your history.** Undo a stray tap, redo a correction, or archive a move without losing its recorded shots.
+- **Get ready to play.** Customize a stretch routine and run timed intervals alongside the checklist.
+
+## Under the hood
+
+One **React Native** and **TypeScript** codebase runs on iOS, Android and the web
+through **Expo**. The demo opens without an account. Your sessions stay in the
+current browser or app installation. There is no cloud sync or account recovery.
+
+| Design decision | Where to look |
+| --- | --- |
+| The line you see is the line that scores. The SVG court and scoring logic share arc and corner geometry, with taps stored as normalized coordinates. | [Court geometry](src/lib/court.ts) · [Renderer](src/components/Court.tsx) |
+| Every percentage comes from the underlying attempts. Undo, filtering and session changes do not need separate counters. | [Statistics](src/lib/stats.ts) · [State transitions](src/store/reducer.ts) |
+| Local storage loads before the first write. Rapid changes are serialized, and a failed write can be retried. | [Persistence](src/store/StoreContext.tsx) · [Tests](tests/deepbag.test.cjs) |
+
+## Run locally
+
+Use Node.js 22 and npm.
+
+```sh
+git clone https://github.com/PhillipVedder/DeepBag.git
+cd DeepBag
+npm ci
+npm run web
+```
+
+For a simulator, use `npm run ios` or `npm run android` with a compatible Expo SDK 51
+client. Run `npm run typecheck` and `npm test` to check the code, or `npm run build:web`
+to export the web app.
+
+[Native setup, build instructions and scoring rules](docs/engineering.md) · [Apache 2.0 license](LICENSE)
+
+---
+
+Built by [Phillip Vedder](https://github.com/PhillipVedder) · [Melt](https://github.com/PhillipVedder/melt-portfolio) · [Gym Paradise](https://github.com/PhillipVedder/gym-paradise)
