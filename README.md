@@ -1,13 +1,10 @@
 [![DeepBag | Basketball training and shot tracking](docs/cover.jpg)](https://phillipvedder.github.io/DeepBag/)
 
 <p align="center">
-  <a href="https://phillipvedder.github.io/DeepBag/"><strong>Open the live demo</strong></a>
-  &nbsp; &middot; &nbsp;
-  <a href="#run-locally">Run locally</a>
-  &nbsp; &middot; &nbsp;
-  <a href="docs/engineering.md">Engineering notes</a>
-  &nbsp; &middot; &nbsp;
-  <a href="https://github.com/PhillipVedder/DeepBag/actions/workflows/deepbag.yml">Builds &amp; tests</a>
+  <a href="https://phillipvedder.github.io/DeepBag/"><strong>Live demo</strong></a>
+  &middot; <a href="#run-locally">Setup</a>
+  &middot; <a href="docs/engineering.md">Engineering</a>
+  &middot; <a href="https://github.com/PhillipVedder/DeepBag/actions/workflows/deepbag.yml">Tests</a>
 </p>
 
 ## Which moves hold up on game day?
@@ -17,9 +14,12 @@ I built **DeepBag** to track the move behind each shot, where it came from, and
 whether it went in. Training and game attempts stay separate, so you can compare
 the two before deciding what to work on next.
 
-| My Bag | Shot Map | Signature Library | Warm-up |
-| :---: | :---: | :---: | :---: |
-| [![Starter moves and weekly goal](docs/my-bag.png)](docs/my-bag.png) | [![Live court showing three moves](docs/shot-map.png)](docs/shot-map.png) | [![Signature moves filtered by position](docs/library.png)](docs/library.png) | [![Timed pre-game routine](docs/warm-up.png)](docs/warm-up.png) |
+<p align="center">
+  <a href="docs/my-bag.png"><img width="24%" src="docs/my-bag.png" alt="My Bag: starter moves and weekly goal"></a>
+  <a href="docs/shot-map.png"><img width="24%" src="docs/shot-map.png" alt="Shot Map: live court showing three moves"></a>
+  <a href="docs/library.png"><img width="24%" src="docs/library.png" alt="Library: signature moves filtered by position"></a>
+  <a href="docs/warm-up.png"><img width="24%" src="docs/warm-up.png" alt="Warm-up: timed pre-game routine"></a>
+</p>
 
 **Try a possession.** In the [demo](https://phillipvedder.github.io/DeepBag/), choose
 **Add all 5**, then **Log shots**. Pick **Stepback 3** and tap inside the arc.
@@ -32,10 +32,14 @@ These are the same 28 attempts. The player went **3 for 3 from the left wing**
 but only **1 for 3 from the right**. The dots show which move they used. The
 clusters show how many tries went into that result.
 
-| Dots | Clusters | Heatmap |
-| :---: | :---: | :---: |
-| ![Move shapes and shot outcomes](docs/Dots.png) | ![Court grouped by attempt count](docs/Clusters.png) | ![Accuracy and volume by area](docs/Heatmap.png) |
-| Shape identifies the move. Green is a make, red a miss. | Size shows volume. The number is the attempt count. | Larger glows mean more shots. Green starts at 50% accuracy. |
+<p align="center">
+  <img width="32%" src="docs/Dots.png" alt="Dots: move shapes and shot outcomes">
+  <img width="32%" src="docs/Clusters.png" alt="Clusters: court grouped by attempt count">
+  <img width="32%" src="docs/Heatmap.png" alt="Heatmap: accuracy and volume by area">
+</p>
+
+**Dots** use a different shape for each move. **Clusters** count attempts in each
+area. In the **heatmap**, larger glows mean more shots, and green starts at 50% accuracy.
 
 [View the full desktop shot chart and scoring breakdown](docs/court-wide.png)
 
